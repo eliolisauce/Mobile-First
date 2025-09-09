@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minha Vida em uma Página — Mobile First</title>
+    <style>
+        :root{
+            --card-bg: #f9f9f9;
+            --muted: #ddd;
+            --accent-border: #b0b0b0;
+            --text: #222;
+            --container-max: 800px;
+        }
+
+        #loading-screen{
+            position: fixed;
+            inset: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 1s ease-out;
+        }
+        #loading-screen img{
+            max-width: 70%;
+            max-height: 70%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        html,body{height:100%;}
+        body{
+            margin: 0;
+            padding: 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background-image: url('imagem5.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            cursor: url('fate.png'), auto;
+            box-sizing: border-box;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        .page-wrap{
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            backdrop-filter: none; 
+        }
+
+        header{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .logo-cabecalho{
+            width: 140px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-cabecalho img{
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .header-name {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: right;
+            padding-right: 10px;
+        }
+
+        nav{
+            width: 100%;
+            text-align: center;
+            margin-top: 12px;
+        }
+        nav a{
+            display: inline-block;
+            margin: 6px 6px;
+            color: var(--text);
+            text-decoration: none;
+            cursor: url('fateclick.png'), pointer;
+            padding: 8px 12px;
+            background-color: #e0e0e0;
+            border: 1px solid var(--accent-border);
+            border-radius: 4px;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.12);
+            transition: all .25s ease;
+            font-size: 14px;
+        }
+        nav a:active{
+            background-color: #c0c0c0; 
+            box-shadow: inset 1px 1px 3px rgba(0,0,0,0.12);
+        }
+        nav a:hover{
+            transform: translateY(-2px);
+        }
+
+        main{
+            display: block;
+        }
+        section{
+            margin-bottom: 18px;
+            padding: 14px;
+            background: var(--card-bg);
+            border-radius: 8px;
+        }
+
+        .flex-container{
+            display: flex;
+            flex-direction: column; 
+            gap: 12px;
+            align-items: center;
+        }
+
+        .text-center{
+            text-align: center;
+        }
+
+        .foto{
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--muted);
+            margin: 0 auto;
+            overflow: hidden;
+            flex: 0 0 auto;
+        }
+        .foto img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lembrancas{
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 10px;
+        }
+        .lembrancas .card{
+            height: 180px;
+            background: var(--muted);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lembrancas .card img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        footer{
+            text-align: center;
+            margin-top: 18px;
+            border-radius: 10px;
+            background: var(--card-bg);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+        .footer-row{
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+        .footer-img{
+            width: 72px;
+            height: auto;
+            cursor: url('fateclick.png'), pointer;
+        }
+
+        .no-margin{
+            margin: 0;
+        }
+
+        .lembrancas .card:first-child img{
+            transform: scale(1.1);
+            transform-origin: center;
+        }
+
+        .gosto {
+            margin: 10px;
+            display: flex table-column;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .gosto .card {
+            margin: 20px;
+            flex: 1 1 calc(50% - 10px);
+            min-width: 150px;
+            height: 180px;
+            background: var(--muted);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gosto .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        a:focus{
+            outline: 3px solid rgba(0,120,215,0.25);
+            outline-offset: 2px;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="loading-screen" aria-hidden="true">
+        <img src="windows-xp-loading-screen.gif" alt="Tela de carregamento">
+    </div>
+
+    <div class="page-wrap">
+        <header>
+            <div class="logo-cabecalho">
+                <img src="https://pngimg.com/uploads/windows_logos/windows_logos_PNG7.png" alt="logo">
+            </div>
+            <div class="header-name">Nicholas Gabriel</div>
+        </header>
+
+        <main>
+            <section id="inicio">
+                <div class="flex-container">
+                    <div class="text-center">
+                        <div class="foto">
+                            <img src="euxd.jpg" alt="Minha foto">
+                        </div>
+                    </div>
+
+                    <div>
+                        <p><strong>Meu nome:</strong> Nicholas Gabriel</p>
+                        <p><strong>Profissão:</strong> Estudante</p>
+                        <p><strong>Origem:</strong> Niles, USA</p>
+                        <p><strong>Idade:</strong> 15 anos</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gosto">
+                <h2>Coisas que Gosto</h2>
+                <div class="gosto">
+                    <div class="card"><img src="cowboybebop.jpg" alt="foto1"></div>
+                    <div class="card"><img src="nedenskyevent.png" alt="foto2"></div>
+                    <div class="card"><img src="eva.jpg" alt="foto3"></div>
+                    <div class="card"><img src="portal2.gif" alt="Memória 4"></div>
+                </div>
+            </section>
+
+            <section id="pessoas">
+                <h2>Sonho</h2>  
+                <div class="flex-container">
+                    <div class="foto no-margin" aria-hidden="true">
+                        <img src="https://i.redd.it/cjchtlktidr61.jpg" alt="sonho">
+                    </div>
+                    <div>
+                        <h3>Computador antigo</h3>
+                        <p>Por incrível que pareça, meu maior sonho é ter um computador antigo com Windows XP (ou Windows 7).</p>
+                        <p>Também queria ter uma coleção de mídia física (como CDs, music players, câmeras, rádios, etc)</p>
+                        <p>Gosto muito dessa época.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-row" aria-hidden="true">
+                <img src="valid-html401.gif" alt="validador" class="footer-img">
+                <img src="botao1.gif" alt="" class="footer-img">
+                <img src="botao2.gif" alt="" class="footer-img">
+                <img src="botao3.gif" alt="" class="footer-img">
+                <img src="botao4.gif" alt="" class="footer-img">
+                <img src="botao5.gif" alt="" class="footer-img">
+                <img src="msnbcnews.gif" alt="" class="footer-img">
+                <img src="btn_windows_d_02.png" alt="" class="footer-img">
+                <img src="phpbb.png" alt="" class="footer-img">
+            </div>
+
+            <p><strong>Nixolas © 2025 Todos os direitos reservados</strong></p>
+        </footer>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            var loadingScreen = document.getElementById('loading-screen');
+
+            setTimeout(function() {
+                loadingScreen.style.opacity = '0';
+                setTimeout(function() { loadingScreen.remove(); }, 1000);
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
